@@ -1,0 +1,6 @@
+{
+  "name": "ASMAS Trading LLC — Industrial Sampling Supplies & Global Logistics",
+  "description": "ISO & UN certified industrial sampling supplies, water filtration housings, protective gear, and reliable global freight logistics from Brisbane, Australia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
