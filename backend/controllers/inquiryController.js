@@ -291,7 +291,7 @@ export async function replyToInquiry(req, res) {
     }
 
     // Update status to 'contacted'
-    await pool.query('UPDATE inquiries SET status = "contacted" WHERE id = ?', [id]);
+    await pool.query("UPDATE inquiries SET status = 'contacted' WHERE id = ?", [id]);
 
     return res.json({
       success: true,

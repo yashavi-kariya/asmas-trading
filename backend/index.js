@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import apiRoutes from './routes/api.js';
+import { initDb } from './initDb.js';
 
 dotenv.config();
 
@@ -37,7 +38,8 @@ app.get('/api/health', (req, res) => {
 // API Routes
 app.use('/api', apiRoutes);
 
-// Direct Express Server Startup
+// Initialize SQLite schema & seed data, then start Express Server
+await initDb();
 const server = app.listen(PORT, () => {
   console.log(`✨ ASMAS Express Backend running on port ${PORT}`);
 });

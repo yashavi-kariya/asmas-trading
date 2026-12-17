@@ -299,30 +299,26 @@ export const memoryStore = {
 
 export async function initDb() {
   if (!pool) {
-    console.log('⚡ MySQL pool not configured.');
+    console.log('⚡ SQLite pool not configured.');
     return;
   }
 
   let connection = null;
   try {
     connection = await pool.getConnection();
-    console.log('🟢 Initializing MySQL Schema and Tables...');
+    console.log('🟢 Initializing SQLite Schema and Tables...');
 
     // 1. Create admin_users table
     await connection.query(`
       CREATE TABLE IF NOT EXISTS admin_users (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        username VARCHAR(100) UNIQUE NOT NULL,
-        password VARCHAR(255) NOT NULL,
-        email VARCHAR(255) DEFAULT 'testing123@gmail.com',
-        role VARCHAR(50) DEFAULT 'admin',
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL,
+        email TEXT DEFAULT 'testing123@gmail.com',
+        role TEXT DEFAULT 'admin',
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       );
     `);
-
-    try {
-      await connection.query('ALTER TABLE admin_users MODIFY COLUMN email VARCHAR(255) DEFAULT "testing123@gmail.com"');
-    } catch (e) {}
 
     // Sync admin user password & email from process.env
     const adminUsername = (process.env.ADMIN_USERNAME || 'ASMAS-admin').trim();
@@ -348,73 +344,62 @@ export async function initDb() {
     // 2. Create products table
     await connection.query(`
       CREATE TABLE IF NOT EXISTS products (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        slug VARCHAR(191) UNIQUE NOT NULL,
-        title VARCHAR(255) NOT NULL,
-        category VARCHAR(150) NOT NULL,
-        category_slug VARCHAR(150) NOT NULL,
-        \`desc\` TEXT,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        slug TEXT UNIQUE NOT NULL,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        category_slug TEXT NOT NULL,
+        "desc" TEXT,
         description TEXT,
         specs TEXT,
-        image VARCHAR(500),
-        is_bestseller TINYINT(1) DEFAULT 0,
-        is_best_seller TINYINT(1) DEFAULT 0,
-        is_featured TINYINT(1) DEFAULT 0,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        image TEXT,
+        is_bestseller INTEGER DEFAULT 0,
+        is_best_seller INTEGER DEFAULT 0,
+        is_featured INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
       );
     `);
 
-    // Ensure columns exist even if table was created previously with slightly different schema
-    try { await connection.query('ALTER TABLE products ADD COLUMN `desc` TEXT'); } catch (e) {}
-    try { await connection.query('ALTER TABLE products ADD COLUMN description TEXT'); } catch (e) {}
-    try { await connection.query('ALTER TABLE products ADD COLUMN category_slug VARCHAR(150)'); } catch (e) {}
-    try { await connection.query('ALTER TABLE products ADD COLUMN is_bestseller TINYINT(1) DEFAULT 0'); } catch (e) {}
-    try { await connection.query('ALTER TABLE products ADD COLUMN is_best_seller TINYINT(1) DEFAULT 0'); } catch (e) {}
-    try { await connection.query('ALTER TABLE products ADD COLUMN is_featured TINYINT(1) DEFAULT 0'); } catch (e) {}
-
-    // Sync 24 authentic products into MySQL database table
+    // Sync 24 authentic products into SQLite database table
     for (const p of memoryStore.products) {
       await connection.query(
-        `INSERT INTO products (slug, title, category, category_slug, \`desc\`, specs, image, is_bestseller, is_featured)
+        `INSERT INTO products (slug, title, category, category_slug, "desc", specs, image, is_bestseller, is_featured)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE
-           title=VALUES(title),
-           category=VALUES(category),
-           category_slug=VALUES(category_slug),
-           \`desc\`=VALUES(\`desc\`),
-           specs=VALUES(specs),
-           image=VALUES(image),
-           is_bestseller=VALUES(is_bestseller),
-           is_featured=VALUES(is_featured);`,
+         ON CONFLICT(slug) DO UPDATE SET
+           title=excluded.title,
+           category=excluded.category,
+           category_slug=excluded.category_slug,
+           "desc"=excluded."desc",
+           specs=excluded.specs,
+           image=excluded.image,
+           is_bestseller=excluded.is_bestseller,
+           is_featured=excluded.is_featured;`,
         [p.slug, p.title, p.category, p.categorySlug, p.desc, p.specs, p.image, p.isBestSeller ? 1 : 0, p.isFeatured ? 1 : 0]
       );
     }
-    console.log(`✅ Seeded ${memoryStore.products.length} authentic ASMAS Trading products into MySQL DB.`);
+    console.log(`✅ Seeded ${memoryStore.products.length} authentic ASMAS Trading products into SQLite DB.`);
 
     // 3. Create inquiries table
     await connection.query(`
       CREATE TABLE IF NOT EXISTS inquiries (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        type ENUM('product','random') DEFAULT 'product',
-        product_id VARCHAR(100),
-        product_name VARCHAR(255),
-        customer_name VARCHAR(255) NOT NULL,
-        email VARCHAR(255) NOT NULL,
-        phone VARCHAR(100) NOT NULL,
-        country VARCHAR(100) DEFAULT 'Oman',
-        quantity VARCHAR(100),
-        subject VARCHAR(255),
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        type TEXT DEFAULT 'product',
+        product_id TEXT,
+        product_name TEXT,
+        customer_name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        country TEXT DEFAULT 'Oman',
+        quantity TEXT,
+        subject TEXT,
         message TEXT NOT NULL,
-        status ENUM('new','contacted','closed','Pending') DEFAULT 'new',
-        whatsapp_sent TINYINT(1) DEFAULT 0,
-        email_sent TINYINT(1) DEFAULT 0,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        status TEXT DEFAULT 'new',
+        whatsapp_sent INTEGER DEFAULT 0,
+        email_sent INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       );
     `);
-    try { await connection.query('ALTER TABLE inquiries ADD COLUMN whatsapp_sent TINYINT(1) DEFAULT 0'); } catch (e) {}
-    try { await connection.query('ALTER TABLE inquiries ADD COLUMN email_sent TINYINT(1) DEFAULT 0'); } catch (e) {}
-    try { await connection.query("ALTER TABLE inquiries MODIFY COLUMN status ENUM('new','contacted','closed','Pending') DEFAULT 'new'"); } catch (e) {}
     console.log('✅ Inquiries table synced.');
   } catch (error) {
     console.error('❌ Error initializing database:', error);
