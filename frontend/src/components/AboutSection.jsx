@@ -220,32 +220,29 @@ export const AboutSection = ({ onLearnMore }) => {
               ))}
             </div>
 
-            {/* Framed Angled Certificate Deck (Click to Open Lightbox) */}
+            {/* Framed Certificate Deck (Click to Open Lightbox) */}
             <motion.div
-              initial={{ opacity: 0, x: 42, rotate: 0 }}
-              whileInView={{ opacity: 1, x: 0, rotate: -3.5 }}
+              initial={{ opacity: 0, x: 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ rotate: 0, scale: 1.02 }}
-              className="relative z-10 w-[268px] sm:w-[310px]"
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-[290px] sm:w-[340px]"
             >
               {/* Animated Stacked Backing Cards */}
               <motion.div
                 aria-hidden="true"
-                animate={{ rotate: paused ? 5 : [3, 4.8, 3], x: paused ? 10 : [6, 9, 6] }}
+                animate={{ rotate: paused ? 4.5 : [3, 4.5, 3], x: paused ? 10 : [6, 9, 6] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute inset-0 rounded-xl bg-[#C87943]/35 border border-[#E58E54]/40 translate-y-2 pointer-events-none"
               />
               <motion.div
                 aria-hidden="true"
-                animate={{ rotate: paused ? -6 : [-4, -5.5, -4], x: paused ? -10 : [-6, -9, -6] }}
+                animate={{ rotate: paused ? -5 : [-3.5, -5, -3.5], x: paused ? -10 : [-6, -9, -6] }}
                 transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute inset-0 rounded-xl bg-[#294F6B]/50 border border-white/15 translate-y-1 pointer-events-none"
               />
 
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+              <div
                 onClick={() => setLightboxOpen(true)}
                 role="button"
                 tabIndex={0}
@@ -258,27 +255,9 @@ export const AboutSection = ({ onLearnMore }) => {
                 aria-label={`Open ${activeCert.title} certificate`}
                 className="relative group bg-gradient-to-br from-[#C87943] to-[#984D1F] p-2.5 rounded-xl shadow-[0_28px_60px_rgba(0,0,0,0.42)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E58E54]"
               >
-                <div className="relative bg-white rounded-lg overflow-hidden aspect-[3/4]">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeCert.id}
-                      initial={{ opacity: 0, x: 18, scale: 1.03 }}
-                      animate={{ opacity: 1, x: 0, scale: 1 }}
-                      exit={{ opacity: 0, x: -18, scale: 0.98 }}
-                      transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                      className="w-full h-full"
-                    >
-                      <SafeImage
-                        src={activeCert.src}
-                        alt={activeCert.title}
-                        loading="eager"
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-
+                <div className="relative bg-white rounded-lg overflow-hidden flex flex-col">
                   {/* Auto-Cycle Progress Bar at Top */}
-                  <div className="absolute top-0 inset-x-0 h-[3px] bg-[#061D30]/15 z-10">
+                  <div className="h-[3px] bg-[#061D30]/15 z-10 shrink-0">
                     <motion.div
                       key={`cert-progress-${activeCert.id}-${paused}-${lightboxOpen}`}
                       initial={{ scaleX: 0 }}
@@ -288,28 +267,50 @@ export const AboutSection = ({ onLearnMore }) => {
                     />
                   </div>
 
-                  {/* Subtle Hover Light Sheen */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-                  />
+                  {/* Crisp Full-Document Image Area */}
+                  <div className="relative bg-white aspect-[5/7] w-full overflow-hidden">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeCert.id}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.28, ease: 'easeOut' }}
+                        className="w-full h-full p-1"
+                      >
+                        <SafeImage
+                          src={activeCert.src}
+                          alt={activeCert.title}
+                          loading="eager"
+                          decoding="sync"
+                          className="w-full h-full object-contain object-center [image-rendering:-webkit-optimize-contrast]"
+                        />
+                      </motion.div>
+                    </AnimatePresence>
 
-                  {/* Hover & Bottom Caption Overlay */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061D30]/92 via-[#061D30]/65 to-transparent p-3.5 pt-8 flex items-end justify-between gap-2">
-                    <div className="text-left">
+                    {/* Subtle Hover Light Sheen */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                    />
+                  </div>
+
+                  {/* Clean Bottom Caption Bar (Below Image, Never Overlaps Document Text) */}
+                  <div className="bg-[#061D30] px-3.5 py-2.5 flex items-center justify-between gap-2 border-t border-white/10">
+                    <div className="text-left min-w-0">
                       <span className="block text-[10px] font-bold uppercase tracking-wider text-[#E58E54]">
                         {activeIndex + 1} / {CERTIFICATES.length} · Click to Open
                       </span>
-                      <span className="block text-xs font-bold text-white leading-tight">
+                      <span className="block text-xs font-bold text-white leading-tight truncate">
                         {activeCert.title}
                       </span>
                     </div>
-                    <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-xs text-white group-hover:bg-[#C87943] flex items-center justify-center shrink-0 transition-colors">
+                    <span className="w-8 h-8 rounded-full bg-white/15 text-white group-hover:bg-[#C87943] flex items-center justify-center shrink-0 transition-colors">
                       <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Left/Right Quick Arrows on Card */}
               <button
@@ -329,27 +330,6 @@ export const AboutSection = ({ onLearnMore }) => {
                 <ChevronRight className="w-4 h-4" />
               </button>
             </motion.div>
-
-            {/* Clickable Certificate Selector Strip (All 7 Certificates) */}
-            <div className="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-1.5 max-w-md">
-              {CERTIFICATES.map((cert, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
-                  <button
-                    key={cert.id}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#C87943] text-white shadow-sm'
-                        : 'bg-white/10 text-white/75 hover:bg-white/20 hover:text-white border border-white/10'
-                    }`}
-                  >
-                    {cert.shortLabel}
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       </div>

@@ -17,7 +17,7 @@ export const HeroSection = ({
     if (slides.length <= 1 || paused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 6500);
+    }, 3500);
     return () => window.clearInterval(timer);
   }, [slides.length, paused]);
 
@@ -39,14 +39,14 @@ export const HeroSection = ({
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide.id}
-          initial={{ opacity: 0, scale: 1.07 }}
-          animate={{ opacity: 1, scale: 1.01 }}
-          exit={{ opacity: 0, scale: 1.03 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 z-0"
+          initial={{ opacity: 0, scale: 1.03 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 1.01 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-0 z-0 pb-6 sm:pb-10 lg:pb-12"
         >
           <motion.div
-            animate={{ scale: [1, 1.045, 1] }}
+            animate={{ scale: [1, 1.02, 1] }}
             transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
             className="w-full h-full"
           >
@@ -54,7 +54,7 @@ export const HeroSection = ({
               src={currentSlide.image}
               alt={currentSlide.imageAlt}
               loading="eager"
-              className="w-full h-full object-cover object-right lg:object-[72%_center]"
+              className="w-full h-full object-cover object-bottom sm:object-[65%_85%] lg:object-[70%_85%]"
             />
           </motion.div>
           {/* Left-side warm cream readability scrim so dark navy headings maintain crisp contrast */}
@@ -293,7 +293,7 @@ export const HeroSection = ({
                       key={`progress-${currentSlide.id}-${paused}`}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: paused ? 0.3 : 1 }}
-                      transition={{ duration: paused ? 0.2 : 6.5, ease: 'linear' }}
+                      transition={{ duration: paused ? 0.2 : 3.5, ease: 'linear' }}
                       className="absolute inset-0 bg-[#C87943] origin-left rounded-full"
                     />
                   )}

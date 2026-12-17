@@ -11,7 +11,9 @@ import {
   Truck,
   Warehouse,
 } from 'lucide-react';
-import { ASSET_IMAGES } from '../data/catalog.js';
+import serviceFreightImg from '../assets/images/service-freight.png';
+import serviceWarehousingImg from '../assets/images/service-warehousing.png';
+import serviceCustomsImg from '../assets/images/service-customs.png';
 import { SafeImage } from './SafeImage.jsx';
 import { WorldMapSvg } from './WorldMapSvg.jsx';
 
@@ -20,7 +22,7 @@ const SERVICES = [
     id: 'freight',
     icon: Truck,
     title: 'Freight Services',
-    image: ASSET_IMAGES.heroShip,
+    image: serviceFreightImg,
     imageAlt: 'Container ship and air freight logistics operations',
     description:
       'Our logistics division offers a broad range of transport solutions. Operating in all major countries in the Gulf Region, we provide maximum value for money along with the highest flexibility and consistency in our services.',
@@ -34,7 +36,7 @@ const SERVICES = [
     id: 'warehousing',
     icon: Warehouse,
     title: 'Warehousing Facilities',
-    image: ASSET_IMAGES.logisticsFreight,
+    image: serviceWarehousingImg,
     imageAlt: 'ASMAS Sohar warehousing and industrial storage containers',
     description:
       'With the support of reputed partners, we provide our clients with secure, weatherproof warehousing facilities across the Middle East. Our central warehouse in Sohar offers easy access to the Port of Sohar, Oman–UAE border, and expressway to Muscat.',
@@ -48,7 +50,7 @@ const SERVICES = [
     id: 'customs',
     icon: ShieldCheck,
     title: 'Customs Clearance',
-    image: ASSET_IMAGES.airSampling,
+    image: serviceCustomsImg,
     imageAlt: 'Import and export customs clearance documentation',
     description:
       'We provide fast-track customs clearance service for shipments at all sea and air ports of Oman, Qatar, Saudi Arabia, Bahrain & Kuwait with full regulatory compliance.',

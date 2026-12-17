@@ -40,6 +40,17 @@ export const CATEGORIES = [
 
 export const HERO_SLIDES = [
   {
+    id: 'slide-logistics',
+    headingPrimary: 'Range of',
+    headingHighlight: 'Products',
+    subtitle: 'Clear & Amber Glass Bottles, Metal Cans, HDPE Cans & Bottles and other oil measurement devices',
+    image: ASSET_IMAGES.logisticsFreight,
+    imageAlt: 'Range of ASMAS Trading industrial sampling bottles, metal cans, HDPE jerrycans, and oil measurement devices',
+    trustIndicators: ['Glass & HDPE Bottles', 'UN Metal Cans', 'Oil Measurement Gear'],
+    primaryCtaLabel: 'Explore Our Products',
+    secondaryCtaLabel: 'Contact Us',
+  },
+  {
     id: 'slide-sampling',
     eyebrow: 'ASMAS GCC HYDROCARBON NETWORK',
     headingPrimary: 'ISO & UN Certified',
@@ -50,17 +61,6 @@ export const HERO_SLIDES = [
     trustIndicators: ['CERTIFIED ASTM & ISO 1:1', 'IATA & UN Approved', 'GCC & Global Dispatch'],
     primaryCtaLabel: 'EXPLORE PRODUCTS',
     secondaryCtaLabel: 'CONTACT US',
-  },
-  {
-    id: 'slide-logistics',
-    headingPrimary: 'Range of',
-    headingHighlight: 'Products',
-    subtitle: 'Clear & Amber Glass Bottles, Metal Cans, HDPE Cans & Bottles and other oil measurement devices',
-    image: ASSET_IMAGES.logisticsFreight,
-    imageAlt: 'Range of ASMAS Trading industrial sampling bottles, metal cans, HDPE jerrycans, and oil measurement devices',
-    trustIndicators: ['Glass & HDPE Bottles', 'UN Metal Cans', 'Oil Measurement Gear'],
-    primaryCtaLabel: 'Explore Our Products',
-    secondaryCtaLabel: 'Contact Us',
   },
   {
     id: 'slide-measurement',
