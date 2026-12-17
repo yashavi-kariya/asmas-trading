@@ -6,11 +6,8 @@ Official web application for **Aman Sampling Material and Supplies Trading LLC (
 
 - **Frontend:** React 19, Vite 8, Tailwind CSS v4, Motion, Lucide Icons
 - **Backend:** Express.js (`server.js`)
-
 ## Run Locally
-
 **Prerequisites:** Node.js (v18+)
-
 1. Install dependencies:
    ```bash
    npm install
