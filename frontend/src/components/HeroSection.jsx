@@ -21,7 +21,8 @@ export const HeroSection = ({
     return () => window.clearInterval(timer);
   }, [slides.length, paused]);
 
-  const currentSlide = slides[activeIndex] ?? slides[0];
+  const safeIndex = slides.length > 0 ? activeIndex % slides.length : 0;
+  const currentSlide = slides[safeIndex] ?? slides[0];
   if (!currentSlide) return null;
 
   const primaryWords = currentSlide.headingPrimary.split(' ');
@@ -43,7 +44,7 @@ export const HeroSection = ({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.01 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 z-0 pb-6 sm:pb-10 lg:pb-12"
+          className="absolute inset-0 lg:left-[28%] z-0"
         >
           <motion.div
             animate={{ scale: [1, 1.02, 1] }}
@@ -54,13 +55,13 @@ export const HeroSection = ({
               src={currentSlide.image}
               alt={currentSlide.imageAlt}
               loading="eager"
-              className="w-full h-full object-cover object-bottom sm:object-[65%_85%] lg:object-[70%_85%]"
+              className="w-full h-full object-cover object-right-bottom sm:object-[75%_85%] lg:object-right-bottom"
             />
           </motion.div>
-          {/* Left-side warm cream readability scrim so dark navy headings maintain crisp contrast */}
+          {/* Left-side warm cream readability scrim so dark navy headings never clash with image */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#F8F4ED] via-[#F8F4ED]/90 sm:via-[#F8F4ED]/82 lg:via-[#F8F4ED]/72 to-[#F8F4ED]/15 lg:to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#F8F4ED] via-[#F8F4ED]/92 lg:via-[#F8F4ED]/70 via-35% to-transparent"
           />
           {/* Soft top light veil for seamless header blend */}
           <div
@@ -304,32 +305,27 @@ export const HeroSection = ({
         </div>
       )}
 
-      {/* Sweeping Navy & Orange Decorative Bottom Wave Curve */}
+      {/* Sweeping Copper & Maritime Navy Bottom Wave Transition */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 z-10 w-full leading-none overflow-hidden"
+        className="pointer-events-none absolute -bottom-px inset-x-0 z-10 w-full leading-none overflow-hidden"
       >
         <svg
-          viewBox="0 0 1440 110"
+          viewBox="0 0 1440 96"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
-          className="w-full h-14 sm:h-20 lg:h-[96px]"
+          className="w-full h-12 sm:h-16 lg:h-[80px] block"
         >
-          {/* Upper Warm Orange Accent Ribbon */}
+          {/* Upper Warm Copper Accent Ribbon */}
           <path
-            d="M0 16 C 210 105, 580 56, 930 56 C 1160 56, 1320 74, 1440 94 L 1440 110 L 0 110 Z"
+            d="M0 18 C 240 88, 620 44, 960 44 C 1180 44, 1330 60, 1440 78 L 1440 96 L 0 96 Z"
             fill="#C87943"
           />
-          {/* Deep Navy Intersecting Wave */}
+          {/* Deep Maritime Navy Wave Blending Seamlessly into AboutSection */}
           <path
-            d="M0 32 C 180 112, 460 72, 820 52 C 1090 36, 1300 68, 1440 104 L 1440 110 L 0 110 Z"
-            fill="#0F172B"
-          />
-          {/* Clean Warm-White Transition Curve into About Section */}
-          <path
-            d="M0 78 C 280 118, 630 58, 990 66 C 1220 72, 1360 94, 1440 108 L 1440 110 L 0 110 Z"
-            fill="#F8F4ED"
+            d="M0 34 C 220 96, 560 56, 940 52 C 1170 50, 1320 66, 1440 86 L 1440 96 L 0 96 Z"
+            fill="#061D30"
           />
         </svg>
       </div>

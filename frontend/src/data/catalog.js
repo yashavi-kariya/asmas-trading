@@ -51,18 +51,6 @@ export const HERO_SLIDES = [
     secondaryCtaLabel: 'Contact Us',
   },
   {
-    id: 'slide-sampling',
-    eyebrow: 'ASMAS GCC HYDROCARBON NETWORK',
-    headingPrimary: 'ISO & UN Certified',
-    headingHighlight: 'Sampling Supplies',
-    subtitle: 'High Precision Industrial Containers, Bottles & Gauging Tools for Oman & GCC',
-    image: ASSET_IMAGES.heroShip,
-    imageAlt: 'Oman coastal port with illuminated container ship, gantry crane, and historic fort at sunrise',
-    trustIndicators: ['CERTIFIED ASTM & ISO 1:1', 'IATA & UN Approved', 'GCC & Global Dispatch'],
-    primaryCtaLabel: 'EXPLORE PRODUCTS',
-    secondaryCtaLabel: 'CONTACT US',
-  },
-  {
     id: 'slide-measurement',
     headingPrimary: 'Precision Oil & Lab',
     headingHighlight: 'Inspection Solutions',

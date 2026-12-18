@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Plus } from 'lucide-react';
-import { useQuoteCart } from '../context/QuoteCartContext.jsx';
+import { ArrowRight } from 'lucide-react';
+import { QuoteButtonControl } from './QuoteButtonControl.jsx';
 import { SafeImage } from './SafeImage.jsx';
 import { WorldMapSvg } from './WorldMapSvg.jsx';
 
@@ -11,7 +11,6 @@ export const FeaturedSection = ({
   onViewProduct,
 }) => {
   const [selectedCardId, setSelectedCardId] = useState(null);
-  const { addItem, getItemQuantity } = useQuoteCart();
   return (
     <section
       id="featured-products"
@@ -166,31 +165,7 @@ export const FeaturedSection = ({
                           aria-hidden="true"
                         />
                       </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          addItem(product, 1);
-                        }}
-                        title="Add to Quote Basket"
-                        className={`inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
-                          getItemQuantity(product.id) > 0
-                            ? 'bg-[#FDF5E8] border-[#C87943] text-[#AA5927]'
-                            : 'bg-[#F8F4ED] border-[#0F172B]/15 text-[#0F172B] hover:border-[#C87943] hover:text-[#C87943]'
-                        }`}
-                      >
-                        {getItemQuantity(product.id) > 0 ? (
-                          <>
-                            <Check className="w-3.5 h-3.5" />
-                            <span>In Quote ({getItemQuantity(product.id)})</span>
-                          </>
-                        ) : (
-                          <>
-                            <Plus className="w-3.5 h-3.5" />
-                            <span>Add to Quote</span>
-                          </>
-                        )}
-                      </button>
+                      <QuoteButtonControl product={product} />
                     </div>
                   </div>
                 </motion.article>

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Plus, Search, Star, X } from 'lucide-react';
-import { useQuoteCart } from '../context/QuoteCartContext.jsx';
+import { ArrowRight, ChevronLeft, ChevronRight, Search, Star, X } from 'lucide-react';
+import { QuoteButtonControl } from './QuoteButtonControl.jsx';
 import { SafeImage } from './SafeImage.jsx';
 
 function useVisibleCardsCount() {
@@ -36,7 +36,6 @@ export const BestSellingSection = ({
   onViewProduct,
 }) => {
   const visibleCount = useVisibleCardsCount();
-  const { addItem, getItemQuantity } = useQuoteCart();
   const [startIndex, setStartIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [selectedCardId, setSelectedCardId] = useState(null);
@@ -407,31 +406,7 @@ export const BestSellingSection = ({
                             aria-hidden="true"
                           />
                         </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            addItem(product, 1);
-                          }}
-                          title="Add to Quote Basket"
-                          className={`inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-full text-xs font-bold border transition-colors cursor-pointer shrink-0 ${
-                            getItemQuantity(product.id) > 0
-                              ? 'bg-[#FDF5E8] border-[#C87943] text-[#AA5927]'
-                              : 'bg-[#F8F4ED] border-[#0F172B]/15 text-[#0F172B] hover:border-[#C87943] hover:text-[#C87943]'
-                          }`}
-                        >
-                          {getItemQuantity(product.id) > 0 ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              <span>{getItemQuantity(product.id)}</span>
-                            </>
-                          ) : (
-                            <>
-                              <Plus className="w-3.5 h-3.5" />
-                              <span>Quote</span>
-                            </>
-                          )}
-                        </button>
+                        <QuoteButtonControl product={product} />
                       </div>
                     </div>
                   </motion.article>

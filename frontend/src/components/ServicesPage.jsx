@@ -302,22 +302,6 @@ export const ServicesPage = ({ onNavigateHome, onRequestServiceQuote }) => {
                       </ul>
                     </div>
                   </div>
-
-                  {/* Card Footer Action */}
-                  <div className="px-6 pt-5 pb-6 mt-4">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveCardId(service.id);
-                        onRequestServiceQuote(service.title);
-                      }}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#0F172B] hover:text-[#C87943] border-b-2 border-[#C87943] pb-1 transition-colors cursor-pointer group/btn"
-                    >
-                      <span>Learn More</span>
-                      <ArrowRight className="w-4 h-4 text-[#C87943] transition-transform duration-200 group-hover/btn:translate-x-1" />
-                    </button>
-                  </div>
                 </motion.article>
               );
             })}

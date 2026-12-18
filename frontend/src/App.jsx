@@ -7,6 +7,7 @@ import { BestSellingSection } from './components/BestSellingSection.jsx';
 import { ContactCtaBanner } from './components/ContactCtaBanner.jsx';
 import { ContactPage } from './components/ContactPage.jsx';
 import { FeaturedSection } from './components/FeaturedSection.jsx';
+import { FloatingContactWidget } from './components/FloatingContactWidget.jsx';
 import { Footer } from './components/Footer.jsx';
 import { HeroSection } from './components/HeroSection.jsx';
 import { LogisticsSection } from './components/LogisticsSection.jsx';
@@ -432,6 +433,13 @@ export default function App() {
         />
 
         <QuoteCartDrawer onBrowseProducts={() => scrollToSection('products')} />
+
+        <FloatingContactWidget
+          onOpenInquiry={() =>
+            setQuoteModalState({ open: true, mode: 'contact', product: null })
+          }
+          onNavigateContact={() => scrollToSection('contact-cta')}
+        />
       </div>
       </QuoteCartProvider>
     </MotionConfig>
