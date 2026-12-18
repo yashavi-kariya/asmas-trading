@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   ChevronDown,
+  ClipboardList,
   Clock,
   Mail,
   MapPin,
@@ -10,6 +11,7 @@ import {
   Phone,
   X,
 } from 'lucide-react';
+import { useQuoteCart } from '../context/QuoteCartContext.jsx';
 import { BrandMark } from './BrandMark.jsx';
 import { SafeImage } from './SafeImage.jsx';
 import { ASSET_IMAGES } from '../data/catalog.js';
@@ -18,6 +20,8 @@ const CATEGORY_PREVIEW_IMAGES = {
   'cat-oil-measurement': ASSET_IMAGES.airSampling,
   'cat-lab-safety': ASSET_IMAGES.safetyGloves,
   'cat-dg-packaging': ASSET_IMAGES.samplingBags,
+
+  
 };
 const SOCIAL_LINKS = [
   {
@@ -54,6 +58,7 @@ export const Navbar = ({
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const { totalItemsCount, openDrawer } = useQuoteCart();
   const dropdownRef = useRef(null);
   const servicesRef = useRef(null);
 
@@ -412,8 +417,25 @@ export const Navbar = ({
               })}
             </nav>
 
-            {/* Right: Gradient Quote CTA & Mobile Menu Toggle */}
-            <div className="flex items-center gap-3 shrink-0">
+            {/* Right: Quote Basket, Gradient Quote CTA & Mobile Menu Toggle */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <motion.button
+                type="button"
+                onClick={openDrawer}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                aria-label={`Open quote basket (${totalItemsCount} items)`}
+                className="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#F4ECE1] hover:bg-[#0F172B] text-[#0F172B] hover:text-white border border-[#0F172B]/12 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C87943]"
+              >
+                <ClipboardList className="w-4 h-4 text-[#C87943]" aria-hidden="true" />
+                <span className="hidden xl:inline">Quote List</span>
+                {totalItemsCount > 0 && (
+                  <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#C87943] text-white text-[11px] font-bold tabular-nums">
+                    {totalItemsCount}
+                  </span>
+                )}
+              </motion.button>
+
               <motion.button
                 type="button"
                 onClick={onOpenQuote}
@@ -535,6 +557,18 @@ export const Navbar = ({
               ))}
 
               <div className="pt-3 mt-2 border-t border-[#0F172B]/10 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openDrawer();
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F4ECE1] border border-[#0F172B]/12 text-[#0F172B] text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <ClipboardList className="w-4 h-4 text-[#C87943]" />
+                  <span>Quote Basket ({totalItemsCount})</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => {

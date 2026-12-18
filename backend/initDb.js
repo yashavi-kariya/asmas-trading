@@ -392,6 +392,7 @@ export async function initDb() {
         phone TEXT NOT NULL,
         country TEXT DEFAULT 'Oman',
         quantity TEXT,
+        items_json TEXT,
         subject TEXT,
         message TEXT NOT NULL,
         status TEXT DEFAULT 'new',
@@ -400,6 +401,12 @@ export async function initDb() {
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       );
     `);
+
+    const [inquiryCols] = await connection.query('PRAGMA table_info(inquiries)');
+    const hasItemsJson = Array.isArray(inquiryCols) && inquiryCols.some((col) => col.name === 'items_json');
+    if (!hasItemsJson) {
+      await connection.query('ALTER TABLE inquiries ADD COLUMN items_json TEXT;');
+    }
     console.log('✅ Inquiries table synced.');
   } catch (error) {
     console.error('❌ Error initializing database:', error);

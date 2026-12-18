@@ -19,7 +19,9 @@ import {
 import { Navbar } from './components/Navbar.jsx';
 import { ProductDetailPage } from './components/ProductDetailPage.jsx';
 import { ProductsPage } from './components/ProductsPage.jsx';
+import { QuoteCartDrawer } from './components/QuoteCartDrawer.jsx';
 import { ServicesPage } from './components/ServicesPage.jsx';
+import { QuoteCartProvider } from './context/QuoteCartContext.jsx';
 import { HERO_SLIDES } from './data/catalog.js';
 import { getCategories, getHeroSlides, getProducts } from './services/api.js';
 
@@ -231,7 +233,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F8F4ED] text-[#0F172B] overflow-x-clip">
+      <QuoteCartProvider>
+        <div className="min-h-screen flex flex-col bg-[#F8F4ED] text-[#0F172B] overflow-x-clip">
         {/* Smooth Top Scroll Progress Indicator */}
         <motion.div
           style={{ scaleX }}
@@ -427,7 +430,10 @@ export default function App() {
             setQuoteModalState({ open: true, mode: 'quote', product: null })
           }
         />
+
+        <QuoteCartDrawer onBrowseProducts={() => scrollToSection('products')} />
       </div>
+      </QuoteCartProvider>
     </MotionConfig>
   );
 }

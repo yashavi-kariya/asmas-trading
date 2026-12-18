@@ -21,8 +21,13 @@ import {
   AlertCircle as FiAlertCircle,
   ArrowRight as FiArrowRight,
   User as FiUser,
+  Eye as FiEye,
+  EyeOff as FiEyeOff,
+  Check as FiCheck,
 } from 'lucide-react';
 import { PRODUCTS as catalogProducts } from '../data/catalog.js';
+import asmasLogo from '../assets/images/asmas-logo.png';
+import adminHeroBg from '../assets/images/hero_oman_port_banner.jpg';
 
 const localProducts = catalogProducts.map((p) => ({
   id: p.slug || p.id,
@@ -49,6 +54,7 @@ export default function AdminDashboard() {
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Layout & Navigation States (WHITE THEME ONLY - NO DATABASE LEAKS)
   const [activeTab, setActiveTab] = useState('products'); // 'overview', 'products', 'product-inquiries', 'random-inquiries'
@@ -401,106 +407,227 @@ export default function AdminDashboard() {
     );
   }
 
-  // 2. Unauthenticated Login Screen (CLEAN WHITE THEME - NO NAVBAR, NO FOOTER)
+  // 2. Unauthenticated Login Screen (ASMAS Full-Background Animated Executive Portal)
   if (!token) {
     return (
-      <div className="min-h-screen w-full flex items-center justify-center bg-[#F8FAFC] p-4 sm:p-6 text-slate-800">
+      <div className="min-h-screen w-full flex items-center justify-center bg-[#061D30] p-4 sm:p-6 text-slate-800 relative overflow-hidden">
+        {/* Full-Bleed Animated Background Image */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.98, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200 max-w-md w-full relative overflow-hidden"
+          aria-hidden="true"
+          initial={{ scale: 1.04, opacity: 0 }}
+          animate={{ scale: [1.04, 1.1, 1.04], opacity: 1 }}
+          transition={{
+            opacity: { duration: 0.8, ease: 'easeOut' },
+            scale: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="pointer-events-none absolute inset-0"
         >
-          {/* Top Navy/Gold Accent Bar */}
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0F4C81] via-[#C9A76A] to-[#0F4C81]" />
+          <img
+            src={adminHeroBg}
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
 
-          {/* Logo & Header */}
-          <div className="text-center space-y-2 mb-7 pt-2">
-            <a
-              href="/"
-              title="Go to ASMAS Trading Website"
-              className="inline-block transition-transform duration-200 hover:scale-105"
-            >
-              <img
-                src="/logo.png"
-                alt="ASMAS Trading"
-                className="h-14 w-auto mx-auto object-contain drop-shadow-sm mb-2"
-              />
-            </a>
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#C9A76A]">SECURE PORTAL</span>
-              <h2 className="text-2xl font-black text-[#0F4C81] tracking-tight">ASMAS Admin</h2>
-              <p className="text-xs text-slate-500 mt-0.5">Please sign in to manage operations</p>
+        {/* Maritime Navy Gradient Overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#061D30]/90 via-[#092942]/82 to-[#0E3656]/88 backdrop-blur-[2px]"
+        />
+
+        {/* Animated Ambient Copper & Steel Glows */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: [0, 30, 0], y: [0, 20, 0], scale: [1, 1.12, 1] }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -top-28 -left-28 w-[28rem] h-[28rem] rounded-full bg-[#C87943]/20 blur-3xl"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: [0, -28, 0], y: [0, -22, 0], scale: [1, 1.15, 1] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -bottom-28 -right-28 w-[30rem] h-[30rem] rounded-full bg-[#294F6B]/35 blur-3xl"
+        />
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 w-full max-w-4xl bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_30px_80px_rgba(0,0,0,0.45)] border border-white/20 overflow-hidden grid grid-cols-1 md:grid-cols-12"
+        >
+          {/* Left Brand Panel */}
+          <div className="md:col-span-5 bg-gradient-to-br from-[#061D30]/95 via-[#092942]/95 to-[#0E3656]/95 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+            <motion.div
+              aria-hidden="true"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+              className="pointer-events-none absolute -right-16 -bottom-16 w-56 h-56 rounded-full border-[14px] border-dashed border-[#C87943]/25"
+            />
+
+            <div className="relative z-10">
+              <motion.a
+                href="/"
+                title="Go to ASMAS Trading Website"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center gap-3 bg-white/95 px-5 py-3 rounded-2xl shadow-md"
+              >
+                <img
+                  src={asmasLogo}
+                  alt="ASMAS Trading"
+                  className="h-14 sm:h-16 w-auto object-contain"
+                />
+              </motion.a>
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.18 }}
+                className="mt-8"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#E58E54]">
+                  <FiShield size={12} />
+                  Muscat · Sohar · GCC
+                </span>
+                <h1 className="mt-2 font-display text-2xl sm:text-[26px] font-extrabold leading-tight tracking-tight">
+                  ASMAS Operations Console
+                </h1>
+                <p className="mt-2.5 text-xs text-white/75 leading-relaxed">
+                  Manage industrial sampling catalogs, review multi-item RFQs, and respond directly to GCC procurement teams.
+                </p>
+              </motion.div>
+            </div>
+
+            <div className="relative z-10 mt-8 pt-6 border-t border-white/10 space-y-2.5 text-xs text-white/85">
+              {[
+                'Catalog & Technical Spec Management',
+                'Multi-Item RFQ & Inquiry Tracking',
+                'Direct Email & WhatsApp Dispatch',
+              ].map((item, idx) => (
+                <motion.div
+                  key={item}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35, delay: 0.25 + idx * 0.08 }}
+                  className="flex items-center gap-2"
+                >
+                  <span className="w-4 h-4 rounded-full bg-[#C87943]/25 text-[#E58E54] inline-flex items-center justify-center shrink-0">
+                    <FiCheck size={10} />
+                  </span>
+                  <span>{item}</span>
+                </motion.div>
+              ))}
             </div>
           </div>
 
-          {/* Login Error */}
-          {loginError && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold flex items-center gap-2">
-              <FiAlertCircle className="flex-shrink-0" />
-              <span>{loginError}</span>
-            </div>
-          )}
-
-          {/* Form */}
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="text-[11px] font-black uppercase tracking-wider text-[#0F4C81] block mb-1">
-                Username
-              </label>
-              <input
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="ASMAS-admin"
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15 outline-none text-xs bg-slate-50 font-medium transition-all"
-              />
+          {/* Right Sign-In Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center bg-white"
+          >
+            <div className="mb-7">
+              <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#C87943]">
+                SECURE PORTAL
+              </span>
+              <h2 className="mt-1 font-display text-2xl font-extrabold text-[#0F172B] tracking-tight">
+                Sign in to Admin
+              </h2>
+              <p className="text-xs text-slate-500 mt-1">
+                Enter your administrator credentials to continue
+              </p>
             </div>
 
-            <div>
-              <label className="text-[11px] font-black uppercase tracking-wider text-[#0F4C81] block mb-1">
-                Password
-              </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••••••"
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15 outline-none text-xs bg-slate-50 font-medium transition-all"
-              />
+            {loginError && (
+              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold flex items-center gap-2">
+                <FiAlertCircle className="flex-shrink-0" />
+                <span>{loginError}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[#0F172B]/80 block mb-1.5">
+                  Username
+                </label>
+                <div className="relative">
+                  <FiUser
+                    size={15}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#294F6B]/60 pointer-events-none"
+                  />
+                  <input
+                    type="text"
+                    required
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="ASMAS-admin"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#0F172B]/15 focus:border-[#C87943] focus:ring-2 focus:ring-[#C87943]/15 outline-none text-xs bg-[#F8F4ED]/70 focus:bg-white font-medium transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[#0F172B]/80 block mb-1.5">
+                  Password
+                </label>
+                <div className="relative">
+                  <FiLock
+                    size={15}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#294F6B]/60 pointer-events-none"
+                  />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••••••"
+                    className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#0F172B]/15 focus:border-[#C87943] focus:ring-2 focus:ring-[#C87943]/15 outline-none text-xs bg-[#F8F4ED]/70 focus:bg-white font-medium transition-all"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172B] cursor-pointer"
+                  >
+                    {showPassword ? <FiEyeOff size={15} /> : <FiEye size={15} />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loginLoading}
+                className="w-full py-3.5 mt-2 rounded-xl bg-gradient-to-r from-[#061D30] to-[#0F4C81] hover:from-[#0F4C81] hover:to-[#C87943] text-white text-xs font-extrabold uppercase tracking-wider shadow-[0_8px_20px_rgba(15,76,129,0.25)] transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                {loginLoading ? (
+                  <>
+                    <FiRefreshCw className="animate-spin text-sm" />
+                    <span>Signing In...</span>
+                  </>
+                ) : (
+                  <>
+                    <FiShield size={15} />
+                    <span>Sign In to Console</span>
+                  </>
+                )}
+              </button>
+            </form>
+
+            <div className="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span className="text-slate-400 text-[11px]">ASMAS Trading LLC</span>
+              <a
+                href="/"
+                className="inline-flex items-center gap-1.5 font-bold text-[#0F4C81] hover:text-[#C87943] transition-colors"
+              >
+                <span>Return to Public Website</span>
+                <FiArrowRight size={12} />
+              </a>
             </div>
-
-            <button
-              type="submit"
-              disabled={loginLoading}
-              className="w-full py-3.5 mt-2 rounded-xl bg-[#0F4C81] hover:bg-[#163D63] text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
-            >
-              {loginLoading ? (
-                <>
-                  <FiRefreshCw className="animate-spin text-sm" />
-                  <span>Signing In...</span>
-                </>
-              ) : (
-                <>
-                  <FiShield size={15} />
-                  <span>Sign In</span>
-                </>
-              )}
-            </button>
-          </form>
-
-          {/* Return to live website */}
-          <div className="mt-6 pt-4 border-t border-slate-100 text-center">
-            <a
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F4C81] hover:text-[#C9A76A] transition-colors"
-            >
-              <span>Return to Public Website</span>
-              <FiArrowRight size={12} />
-            </a>
-          </div>
+              </motion.div>
         </motion.div>
       </div>
     );
@@ -515,7 +642,7 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="flex h-screen w-full bg-[#F8FAFC] text-slate-800 overflow-hidden font-sans">
+    <div className="flex h-screen w-full bg-[#F8F4ED] text-[#0F172B] overflow-hidden font-sans">
 
       {/* Success Notification */}
       <AnimatePresence>
@@ -536,48 +663,52 @@ export default function AdminDashboard() {
       {mobileSidebarOpen && (
         <div
           onClick={() => setMobileSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs lg:hidden"
         />
       )}
 
-      {/* SIDEBAR NAVIGATION (WHITE THEME ONLY - NO DATABASE LEAKS) */}
+      {/* SIDEBAR NAVIGATION (ASMAS MARITIME NAVY EXECUTIVE THEME) */}
       <aside
-        className={`fixed lg:static top-0 bottom-0 left-0 z-50 w-64 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-200 ease-in-out ${
+        className={`fixed lg:static top-0 bottom-0 left-0 z-50 w-68 bg-gradient-to-b from-[#061D30] via-[#092942] to-[#061D30] text-white border-r border-white/10 flex flex-col justify-between transition-transform duration-200 ease-in-out ${
           mobileSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        {/* Sidebar Header with Website Logo (Clicking navigates to website) */}
-        <div className="p-4 sm:p-5 border-b border-slate-100">
-          <div className="flex items-center justify-between">
+        {/* Sidebar Header with Website Logo */}
+        <div className="p-4 sm:p-5 border-b border-white/10">
+          <div className="flex items-center justify-between gap-2">
             <a
               href="/"
               title="Go to ASMAS Trading Website"
-              className="flex items-center gap-3 group transition-transform duration-150 hover:opacity-90 min-w-0"
+              className="flex items-center gap-3 group min-w-0"
             >
-              <img
-                src="/logo.png"
-                alt="ASMAS Trading"
-                className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105 shrink-0"
-              />
+              <div className="bg-white/95 rounded-xl p-1.5 shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                <img
+                  src={asmasLogo}
+                  alt="ASMAS Trading"
+                  className="h-10 w-auto object-contain"
+                />
+              </div>
               <div className="min-w-0">
-                <h1 className="text-sm font-black tracking-wide text-[#0F4C81] group-hover:text-[#09355B] transition-colors truncate">
+                <h1 className="text-sm font-black tracking-wide text-white group-hover:text-[#E58E54] transition-colors truncate">
                   ASMAS TRADING
                 </h1>
-                <p className="text-[10px] font-bold text-[#C9A76A] uppercase tracking-wider truncate">Admin Portal</p>
+                <p className="text-[10px] font-bold text-[#E58E54] uppercase tracking-widest truncate">
+                  Admin Portal
+                </p>
               </div>
             </a>
             <button
               onClick={() => setMobileSidebarOpen(false)}
-              className="lg:hidden text-slate-400 hover:text-slate-700 p-1"
+              className="lg:hidden text-white/60 hover:text-white p-1"
             >
               <FiX size={18} />
             </button>
           </div>
         </div>
 
-        {/* Navigation Items (Clean White Theme) */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-5 space-y-1">
-          <div className="px-3 pb-2 text-[10px] font-black uppercase tracking-wider text-slate-400">
+        {/* Navigation Items */}
+        <div className="flex-1 overflow-y-auto px-3.5 py-5 space-y-1.5">
+          <div className="px-3 pb-2 text-[10px] font-black uppercase tracking-[0.18em] text-white/45">
             Management
           </div>
 
@@ -585,47 +716,49 @@ export default function AdminDashboard() {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (
-              <button
+              <motion.button
                 key={item.id}
+                whileHover={{ x: isActive ? 0 : 3 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   setActiveTab(item.id);
                   setMobileSidebarOpen(false);
                 }}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0F4C81] text-white shadow-sm font-black'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F4C81]'
+                    ? 'bg-gradient-to-r from-[#C87943] to-[#D6783D] text-white shadow-[0_6px_18px_rgba(200,121,67,0.35)] font-black'
+                    : 'text-white/75 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Icon size={16} className={isActive ? 'text-[#C9A76A]' : 'text-slate-400'} />
+                  <Icon size={16} className={isActive ? 'text-white' : 'text-[#E58E54]'} />
                   <span>{item.label}</span>
                 </div>
                 {item.badge !== null && (
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                      isActive ? 'bg-[#C9A76A] text-[#0F4C81]' : 'bg-slate-100 text-slate-600'
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-black tabular-nums ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-white/80'
                     }`}
                   >
                     {item.badge}
                   </span>
                 )}
-              </button>
+              </motion.button>
             );
           })}
         </div>
 
-        {/* Sidebar Footer User Info & Actions (White Theme) */}
-        <div className="p-4 border-t border-slate-100 space-y-3 bg-slate-50/70">
+        {/* Sidebar Footer User Info & Actions */}
+        <div className="p-4 border-t border-white/10 space-y-3 bg-black/20">
           <div className="flex items-center gap-2.5 px-1">
-            <div className="w-8 h-8 rounded-full bg-[#0F4C81]/10 text-[#0F4C81] flex items-center justify-center font-bold text-xs">
-              <FiUser size={14} />
+            <div className="w-9 h-9 rounded-xl bg-[#C87943]/20 border border-[#C87943]/40 text-[#E58E54] flex items-center justify-center font-bold text-xs shrink-0">
+              <FiUser size={15} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold text-slate-800 truncate">
+              <p className="text-xs font-bold text-white truncate">
                 {adminUser?.username || 'ASMAS-admin'}
               </p>
-              <span className="text-[10px] text-slate-400 font-medium truncate block">
+              <span className="text-[10px] text-white/55 font-medium truncate block">
                 {adminUser?.email || 'Administrator'}
               </span>
             </div>
@@ -636,14 +769,14 @@ export default function AdminDashboard() {
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-[#0F4C81] hover:border-[#0F4C81] text-[11px] font-bold shadow-xs transition-all"
+              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 border border-white/10 text-white/90 hover:bg-white/20 text-[11px] font-bold transition-all"
             >
               <FiExternalLink size={12} />
               <span>Live Site</span>
             </a>
             <button
               onClick={handleLogout}
-              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-bold transition-all cursor-pointer"
+              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/20 border border-rose-400/25 text-rose-200 hover:bg-rose-500/35 hover:text-white text-[11px] font-bold transition-all cursor-pointer"
             >
               <FiLogOut size={12} />
               <span>Logout</span>
@@ -652,47 +785,50 @@ export default function AdminDashboard() {
         </div>
       </aside>
 
-      {/* MAIN CONTENT AREA (CLEAN WHITE THEME) */}
-      <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#F8FAFC]">
+      {/* MAIN CONTENT AREA */}
+      <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#F8F4ED]">
         
         {/* Top Header Bar */}
-        <header className="h-16 px-4 sm:px-8 bg-white border-b border-slate-200 flex items-center justify-between flex-shrink-0">
+        <header className="h-16 px-4 sm:px-8 bg-white/90 backdrop-blur-md border-b border-[#0F172B]/10 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
+              className="lg:hidden p-2 rounded-xl bg-[#F4ECE1] hover:bg-[#0F172B] text-[#0F172B] hover:text-white transition-colors"
             >
               <FiMenu size={18} />
             </button>
             <div>
-              <span className="text-[10px] font-black text-[#C9A76A] uppercase tracking-wider">ADMIN CONSOLE</span>
-              <h2 className="text-base sm:text-lg font-black text-[#0F4C81] capitalize">
+              <span className="text-[10px] font-black text-[#C87943] uppercase tracking-[0.16em]">ADMIN CONSOLE</span>
+              <h2 className="text-base sm:text-lg font-black text-[#0F172B] capitalize">
                 {activeTab.replace('-', ' ')}
               </h2>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button
+            <motion.button
+              whileTap={{ scale: 0.94 }}
               onClick={() => {
                 fetchProducts();
                 fetchInquiries();
                 showNotification('Data refreshed successfully!');
               }}
-              className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="p-2.5 rounded-xl bg-[#F4ECE1] hover:bg-[#0F172B] text-[#0F172B] hover:text-white transition-colors cursor-pointer"
               title="Refresh Data"
             >
               <FiRefreshCw size={14} />
-            </button>
+            </motion.button>
 
             {activeTab === 'products' && (
-              <button
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setShowAddModal(true)}
-                className="px-4 py-2 rounded-xl bg-[#0F4C81] hover:bg-[#163D63] text-white text-xs font-black shadow-sm flex items-center gap-1.5 transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#061D30] to-[#0F4C81] hover:from-[#0F4C81] hover:to-[#C87943] text-white text-xs font-black shadow-sm flex items-center gap-1.5 transition-all cursor-pointer"
               >
                 <FiPlus size={15} />
                 <span className="hidden sm:inline">Add Product</span>
-              </button>
+              </motion.button>
             )}
           </div>
         </header>
@@ -706,61 +842,135 @@ export default function AdminDashboard() {
 
           {/* TAB: OVERVIEW */}
           {activeTab === 'overview' && (
-            <div className="space-y-6 max-w-6xl mx-auto">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                  <div>
-                    <span className="text-[11px] font-black uppercase text-slate-400">Total Products</span>
-                    <h3 className="text-2xl font-black text-[#0F4C81] mt-1">{products.length}</h3>
-                    <p className="text-[11px] text-emerald-600 font-bold mt-1">Active in Catalog</p>
-                  </div>
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0F4C81] flex items-center justify-center text-xl">
-                    <FiBox />
-                  </div>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="space-y-6 max-w-6xl mx-auto"
+            >
+              {/* Welcome Operations Banner */}
+              <div className="rounded-3xl bg-gradient-to-r from-[#061D30] via-[#092942] to-[#0E3656] text-white p-6 sm:p-7 shadow-[0_14px_36px_rgba(6,29,48,0.18)] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#C87943]/20 blur-2xl"
+                />
+                <div className="relative z-10">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E58E54]">
+                    MUSCAT · SOHAR · GCC OPERATIONS
+                  </span>
+                  <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold tracking-tight">
+                    Welcome back, {adminUser?.username || 'Admin'}
+                  </h3>
+                  <p className="mt-1 text-xs text-white/75">
+                    Monitor live catalog inventory, multi-item RFQs, and customer inquiries from one workspace.
+                  </p>
                 </div>
-
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                  <div>
-                    <span className="text-[11px] font-black uppercase text-slate-400">Product Inquiries</span>
-                    <h3 className="text-2xl font-black text-[#0F4C81] mt-1">{productInquiries.length}</h3>
-                    <p className="text-[11px] text-amber-600 font-bold mt-1">Direct Quotes</p>
-                  </div>
-                  <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
-                    <FiMail />
-                  </div>
-                </div>
-
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                  <div>
-                    <span className="text-[11px] font-black uppercase text-slate-400">General Inquiries</span>
-                    <h3 className="text-2xl font-black text-[#0F4C81] mt-1">{randomInquiries.length}</h3>
-                    <p className="text-[11px] text-indigo-600 font-bold mt-1">Customer Messages</p>
-                  </div>
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
-                    <FiMessageCircle />
-                  </div>
+                <div className="relative z-10 flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button
+                    onClick={() => {
+                      setActiveTab('products');
+                      setShowAddModal(true);
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C87943] to-[#D6783D] hover:from-[#B25C27] hover:to-[#C87943] text-white text-xs font-extrabold shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
+                  >
+                    <FiPlus size={14} />
+                    <span>New Product</span>
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('product-inquiries')}
+                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-all cursor-pointer"
+                  >
+                    Review RFQs
+                  </button>
                 </div>
               </div>
 
+              {/* KPI Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                {[
+                  {
+                    label: 'Total Products',
+                    value: products.length,
+                    sub: 'Active in Catalog',
+                    subColor: 'text-emerald-600',
+                    icon: FiBox,
+                    iconBg: 'bg-[#0F4C81]/10 text-[#0F4C81]',
+                    targetTab: 'products',
+                  },
+                  {
+                    label: 'Product Inquiries',
+                    value: productInquiries.length,
+                    sub: 'Direct & Multi-Item RFQs',
+                    subColor: 'text-[#C87943]',
+                    icon: FiMail,
+                    iconBg: 'bg-[#C87943]/15 text-[#C87943]',
+                    targetTab: 'product-inquiries',
+                  },
+                  {
+                    label: 'General Inquiries',
+                    value: randomInquiries.length,
+                    sub: 'Customer Messages',
+                    subColor: 'text-indigo-600',
+                    icon: FiMessageCircle,
+                    iconBg: 'bg-indigo-50 text-indigo-600',
+                    targetTab: 'random-inquiries',
+                  },
+                ].map((kpi, idx) => {
+                  const KpiIcon = kpi.icon;
+                  return (
+                    <motion.button
+                      key={kpi.label}
+                      type="button"
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: idx * 0.06 }}
+                      whileHover={{ y: -3 }}
+                      onClick={() => setActiveTab(kpi.targetTab)}
+                      className="text-left bg-white p-5 rounded-2xl border border-[#0F172B]/10 shadow-sm hover:shadow-md hover:border-[#C87943]/45 transition-all flex items-center justify-between cursor-pointer relative overflow-hidden group"
+                    >
+                      <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#0F172B] via-[#C87943] to-[#0F172B] scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                      <div>
+                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                          {kpi.label}
+                        </span>
+                        <h3 className="text-3xl font-black text-[#0F172B] mt-1 tabular-nums">
+                          {kpi.value}
+                        </h3>
+                        <p className={`text-[11px] font-bold mt-1 ${kpi.subColor}`}>{kpi.sub}</p>
+                      </div>
+                      <div className={`w-12 h-12 rounded-2xl ${kpi.iconBg} flex items-center justify-center text-xl`}>
+                        <KpiIcon />
+                      </div>
+                    </motion.button>
+                  );
+                })}
+              </div>
+
               {/* Recent Inquiries List */}
-              <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+              <div className="bg-white p-6 rounded-3xl border border-[#0F172B]/10 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <h4 className="font-black text-[#0F4C81] text-sm">Recent Inquiries</h4>
+                  <h4 className="font-black text-[#0F172B] text-sm">Recent Inquiries</h4>
                   <button
                     onClick={() => setActiveTab('product-inquiries')}
-                    className="text-xs font-bold text-[#0F4C81] hover:text-[#C9A76A]"
+                    className="text-xs font-bold text-[#C87943] hover:text-[#0F172B] transition-colors cursor-pointer"
                   >
                     View Inquiries →
                   </button>
                 </div>
                 {inquiries.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-6 text-center">No customer inquiries logged yet.</p>
+                  <div className="py-8 text-center space-y-2">
+                    <div className="w-11 h-11 mx-auto rounded-2xl bg-[#F8F4ED] text-[#C87943] flex items-center justify-center">
+                      <FiMail size={18} />
+                    </div>
+                    <p className="text-xs font-semibold text-slate-500">No customer inquiries logged yet.</p>
+                    <p className="text-[11px] text-slate-400">New single-item and multi-item RFQs will appear here automatically.</p>
+                  </div>
                 ) : (
                   <div className="space-y-3">
                     {inquiries.slice(0, 5).map(inq => (
-                      <div key={inq.id} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+                      <div key={inq.id} className="p-3.5 rounded-2xl bg-[#F8F4ED]/70 border border-[#0F172B]/8 flex items-center justify-between text-xs">
                         <div>
-                          <p className="font-bold text-[#0F4C81]">{inq.customer_name} ({inq.country || 'Oman'})</p>
+                          <p className="font-bold text-[#0F172B]">{inq.customer_name} ({inq.country || 'Oman'})</p>
                           <p className="text-[11px] text-slate-500">{inq.product_name || inq.subject || 'Inquiry'} • {inq.email}</p>
                         </div>
                         <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
@@ -773,7 +983,7 @@ export default function AdminDashboard() {
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           )}
 
           {/* TAB: PRODUCTS CATALOG (WHITE THEME) */}
@@ -926,7 +1136,9 @@ export default function AdminDashboard() {
                     <div key={inq.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
                       <div className="flex items-start justify-between border-b border-slate-100 pb-3">
                         <div>
-                          <span className="text-[9px] uppercase font-black text-[#C9A76A]">PRODUCT INQUIRY</span>
+                          <span className="text-[9px] uppercase font-black text-[#C9A76A]">
+                            {Array.isArray(inq.items) && inq.items.length > 1 ? `MULTI-ITEM RFQ (${inq.items.length} ITEMS)` : 'PRODUCT INQUIRY'}
+                          </span>
                           <h4 className="font-extrabold text-sm text-[#0F4C81]">{inq.product_name || 'Item'}</h4>
                           <p className="text-[11px] text-slate-500">Qty: <strong>{inq.quantity || '1'}</strong></p>
                         </div>
@@ -936,6 +1148,30 @@ export default function AdminDashboard() {
                           {inq.status}
                         </span>
                       </div>
+
+                      {Array.isArray(inq.items) && inq.items.length > 0 && (
+                        <div className="bg-[#F8FAFC] rounded-xl p-3 border border-slate-200/80 space-y-1.5">
+                          <p className="text-[10px] font-black uppercase tracking-wider text-[#0F4C81]">
+                            Requested Line Items
+                          </p>
+                          <div className="divide-y divide-slate-200/70">
+                            {inq.items.map((item, idx) => (
+                              <div key={`${item.productId || idx}-${idx}`} className="py-1.5 flex items-start justify-between gap-2 text-xs">
+                                <div className="min-w-0">
+                                  <span className="font-bold text-slate-800">{item.productName}</span>
+                                  {item.sku && (
+                                    <span className="ml-1.5 font-mono text-[10px] text-slate-500">[{item.sku}]</span>
+                                  )}
+                                  {item.notes && (
+                                    <p className="text-[11px] text-slate-500 mt-0.5">Note: {item.notes}</p>
+                                  )}
+                                </div>
+                                <span className="font-extrabold text-[#0F4C81] shrink-0">× {item.quantity}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       <div className="text-xs space-y-1.5 text-slate-700">
                         <p>👤 <strong>{inq.customer_name}</strong> ({inq.country || 'Oman'})</p>

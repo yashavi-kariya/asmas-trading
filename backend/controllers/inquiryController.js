@@ -26,12 +26,41 @@ function createTransporter() {
   });
 }
 
+// Helper: Normalize multi-item RFQ line items
+function normalizeInquiryItems(rawItems) {
+  if (!Array.isArray(rawItems)) return [];
+  return rawItems
+    .filter((item) => item && (item.productName || item.name || item.productId))
+    .map((item) => ({
+      productId: String(item.productId || item.id || item.slug || ''),
+      productName: String(item.productName || item.name || 'Industrial Item').trim(),
+      sku: item.sku ? String(item.sku).trim() : '',
+      quantity: Math.max(1, parseInt(item.quantity, 10) || 1),
+      notes: item.notes ? String(item.notes).trim() : ''
+    }));
+}
+
 // Helper: Generate Direct WhatsApp URL for Inquiry
 function generateWhatsAppLink(inquiry) {
-  const { type, productName, customerName, phone, country, quantity, subject, message } = inquiry;
+  const { type, productName, customerName, phone, country, quantity, subject, message, items } = inquiry;
   let text = '';
 
-  if (type === 'product') {
+  if (Array.isArray(items) && items.length > 0) {
+    const itemsBlock = items
+      .map((item, idx) => {
+        const skuText = item.sku ? ` [${item.sku}]` : '';
+        const noteText = item.notes ? ` — ${item.notes}` : '';
+        return `${idx + 1}. ${item.productName}${skuText} × ${item.quantity}${noteText}`;
+      })
+      .join('\n');
+
+    text = `*MULTI-ITEM RFQ - ASMAS TRADING*\n\n` +
+      `📦 *Requested Items (${items.length}):*\n${itemsBlock}\n\n` +
+      `👤 *Customer Name:* ${customerName}\n` +
+      `📞 *Phone:* ${phone}\n` +
+      `🌍 *Country:* ${country || 'Oman'}\n\n` +
+      `💬 *Message:* ${message}`;
+  } else if (type === 'product') {
     text = `*PRODUCT INQUIRY - ASMAS TRADING*\n\n` +
       `📦 *Product:* ${productName || 'N/A'}\n` +
       `👤 *Customer Name:* ${customerName}\n` +
@@ -51,16 +80,32 @@ function generateWhatsAppLink(inquiry) {
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
 }
 
-// POST Submit Inquiry (Product or Random)
+// POST Submit Inquiry (Product, Multi-Item RFQ, or Random)
 export async function createInquiry(req, res) {
   try {
-    const { type, productId, productName, customerName, email, phone, country, quantity, subject, message } = req.body;
+    const { type, productId, productName, customerName, email, phone, country, quantity, subject, message, items: rawItems } = req.body;
 
     if (!customerName || !email || !phone || !message) {
       return res.status(400).json({ success: false, message: 'Customer name, email, phone, and message are required' });
     }
 
-    const inquiryType = type === 'random' ? 'random' : 'product';
+    const items = normalizeInquiryItems(rawItems);
+    const hasItems = items.length > 0;
+    const inquiryType = hasItems ? 'product' : (type === 'random' ? 'random' : 'product');
+
+    const totalUnits = hasItems ? items.reduce((sum, item) => sum + item.quantity, 0) : 0;
+    const resolvedProductId = hasItems
+      ? items.map((item) => item.productId || item.sku).filter(Boolean).join(', ')
+      : (productId || null);
+    const resolvedProductName = hasItems
+      ? (items.length === 1
+          ? items[0].productName
+          : `${items.length} Products (${items[0].productName}${items.length > 1 ? ` +${items.length - 1} more` : ''})`)
+      : (productName || null);
+    const resolvedQuantity = hasItems
+      ? `${items.length} item${items.length > 1 ? 's' : ''} (${totalUnits} units)`
+      : (quantity || null);
+    const itemsJson = hasItems ? JSON.stringify(items) : null;
 
     // 1. Send Outgoing Email Notification to Admin via Nodemailer
     let emailSent = false;
@@ -70,9 +115,40 @@ export async function createInquiry(req, res) {
       const fromEmail = process.env.MAIL_FROM || process.env.MAIL_USER || process.env.SMTP_USER;
       const adminRecipient = process.env.ADMIN_EMAIL || 'omanops@asmastrade.com';
 
-      const emailSubject = inquiryType === 'product'
-        ? `[NEW PRODUCT INQUIRY] ${productName || 'Industrial Item'} - ${customerName}`
-        : `[GENERAL INQUIRY] ${subject || 'Customer Message'} - ${customerName}`;
+      const emailSubject = hasItems
+        ? `[MULTI-ITEM RFQ (${items.length} Items)] ${customerName}`
+        : inquiryType === 'product'
+          ? `[NEW PRODUCT INQUIRY] ${resolvedProductName || 'Industrial Item'} - ${customerName}`
+          : `[GENERAL INQUIRY] ${subject || 'Customer Message'} - ${customerName}`;
+
+      const itemsTableHtml = hasItems
+        ? `
+          <div style="margin-top: 14px;">
+            <strong style="color: #0F4C81; font-size: 12px; text-transform: uppercase;">Requested Items (${items.length}):</strong>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px;">
+              <thead>
+                <tr style="background-color: #0F4C81; color: #ffffff; text-align: left;">
+                  <th style="padding: 8px;">Product</th>
+                  <th style="padding: 8px;">SKU</th>
+                  <th style="padding: 8px; text-align: right;">Qty</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${items.map((item) => `
+                  <tr style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 8px; font-weight: bold; color: #0F4C81;">
+                      ${item.productName}
+                      ${item.notes ? `<div style="font-weight: normal; color: #64748b; font-size: 11px;">Note: ${item.notes}</div>` : ''}
+                    </td>
+                    <td style="padding: 8px; color: #475569;">${item.sku || '—'}</td>
+                    <td style="padding: 8px; text-align: right; font-weight: bold;">${item.quantity}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `
+        : '';
 
       const htmlBody = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; padding: 24px; border: 1px solid #0F4C81; border-radius: 12px; background-color: #ffffff;">
@@ -84,15 +160,17 @@ export async function createInquiry(req, res) {
           <div style="padding: 20px 0;">
             <p style="font-size: 15px; color: #0F4C81; font-weight: bold;">Inquiry Details:</p>
             <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.6;">
-              <tr><td style="padding: 6px 0; width: 140px; color: #666;">Type:</td><td style="font-weight: bold; text-transform: uppercase;">${inquiryType}</td></tr>
-              ${productName ? `<tr><td style="padding: 6px 0; color: #666;">Product:</td><td style="font-weight: bold; color: #0F4C81;">${productName}</td></tr>` : ''}
-              ${quantity ? `<tr><td style="padding: 6px 0; color: #666;">Quantity:</td><td>${quantity}</td></tr>` : ''}
+              <tr><td style="padding: 6px 0; width: 140px; color: #666;">Type:</td><td style="font-weight: bold; text-transform: uppercase;">${hasItems ? 'MULTI-ITEM RFQ' : inquiryType}</td></tr>
+              ${!hasItems && resolvedProductName ? `<tr><td style="padding: 6px 0; color: #666;">Product:</td><td style="font-weight: bold; color: #0F4C81;">${resolvedProductName}</td></tr>` : ''}
+              ${resolvedQuantity ? `<tr><td style="padding: 6px 0; color: #666;">Quantity:</td><td>${resolvedQuantity}</td></tr>` : ''}
               ${subject ? `<tr><td style="padding: 6px 0; color: #666;">Subject:</td><td>${subject}</td></tr>` : ''}
               <tr><td style="padding: 6px 0; color: #666;">Customer Name:</td><td>${customerName}</td></tr>
               <tr><td style="padding: 6px 0; color: #666;">Email:</td><td><a href="mailto:${email}">${email}</a></td></tr>
               <tr><td style="padding: 6px 0; color: #666;">Phone:</td><td><a href="tel:${phone}">${phone}</a></td></tr>
               <tr><td style="padding: 6px 0; color: #666;">Country:</td><td>${country || 'Oman'}</td></tr>
             </table>
+
+            ${itemsTableHtml}
 
             <div style="margin-top: 16px; background-color: #F8FAFC; padding: 14px; border-left: 4px solid #C9A76A; border-radius: 4px;">
               <strong style="color: #0F4C81; font-size: 12px; text-transform: uppercase;">Message:</strong>
@@ -118,20 +196,21 @@ export async function createInquiry(req, res) {
 
     const whatsappUrl = generateWhatsAppLink({
       type: inquiryType,
-      productName,
+      productName: resolvedProductName,
       customerName,
       phone,
       country,
-      quantity,
+      quantity: resolvedQuantity,
       subject,
-      message
+      message,
+      items
     });
 
     if (isConnected && pool) {
       const [result] = await pool.query(
-        `INSERT INTO inquiries (type, product_id, product_name, customer_name, email, phone, country, quantity, subject, message, status, whatsapp_sent, email_sent)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 1, ?)`,
-        [inquiryType, productId || null, productName || null, customerName, email, phone, country || 'Oman', quantity || null, subject || null, message, emailSent ? 1 : 0]
+        `INSERT INTO inquiries (type, product_id, product_name, customer_name, email, phone, country, quantity, items_json, subject, message, status, whatsapp_sent, email_sent)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 1, ?)`,
+        [inquiryType, resolvedProductId, resolvedProductName, customerName, email, phone, country || 'Oman', resolvedQuantity, itemsJson, subject || null, message, emailSent ? 1 : 0]
       );
 
       return res.status(201).json({
@@ -139,6 +218,7 @@ export async function createInquiry(req, res) {
         message: 'Inquiry submitted successfully',
         inquiryId: result.insertId,
         type: inquiryType,
+        itemsCount: items.length,
         emailSent,
         whatsappUrl
       });
@@ -148,6 +228,7 @@ export async function createInquiry(req, res) {
       success: true,
       message: 'Inquiry submitted successfully',
       type: inquiryType,
+      itemsCount: items.length,
       emailSent,
       whatsappUrl
     });
@@ -180,7 +261,19 @@ export async function getInquiries(req, res) {
     query += ' ORDER BY created_at DESC';
 
     const [rows] = await pool.query(query, params);
-    return res.json({ success: true, count: rows.length, data: rows });
+    const formatted = rows.map((row) => {
+      let items = [];
+      if (row.items_json) {
+        try {
+          const parsed = JSON.parse(row.items_json);
+          if (Array.isArray(parsed)) items = parsed;
+        } catch {
+          items = [];
+        }
+      }
+      return { ...row, items };
+    });
+    return res.json({ success: true, count: formatted.length, data: formatted });
   } catch (err) {
     console.error('Error fetching inquiries:', err.message);
     res.status(500).json({ success: false, message: 'Failed to fetch inquiries' });

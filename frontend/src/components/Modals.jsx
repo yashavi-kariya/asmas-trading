@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Package,
   Phone,
+  Plus,
   Send,
   ShieldCheck,
   Star,
@@ -18,6 +19,7 @@ import {
   User,
   X,
 } from 'lucide-react';
+import { useQuoteCart } from '../context/QuoteCartContext.jsx';
 import { ASSET_IMAGES } from '../data/catalog.js';
 import { submitInquiry } from '../services/api.js';
 import { SafeImage } from './SafeImage.jsx';
@@ -192,26 +194,50 @@ export const ProductDetailModal = ({
           </div>
 
           {/* Action Footer */}
-          <div className="mt-7 flex flex-wrap items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-5 py-2.5 rounded-full border border-[#0F172B]/25 text-[#0F172B] hover:bg-[#F1F3F4] text-sm font-semibold transition-colors cursor-pointer"
-            >
-              Close
-            </button>
-            <button
-              type="button"
-              onClick={() => onRequestQuote(product)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C87943] hover:bg-[#AA5927] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
-            >
-              <span>Request Quote for This Product</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+          <ProductModalQuoteActions
+            product={product}
+            onClose={onClose}
+            onRequestQuote={onRequestQuote}
+          />
         </div>
       )}
     </ModalShell>
+  );
+};
+
+const ProductModalQuoteActions = ({ product, onClose, onRequestQuote }) => {
+  const { addItem, openDrawer } = useQuoteCart();
+
+  return (
+    <div className="mt-7 flex flex-wrap items-center justify-end gap-3">
+      <button
+        type="button"
+        onClick={onClose}
+        className="px-5 py-2.5 rounded-full border border-[#0F172B]/25 text-[#0F172B] hover:bg-[#F1F3F4] text-sm font-semibold transition-colors cursor-pointer"
+      >
+        Close
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          addItem(product, 1);
+          onClose();
+          openDrawer();
+        }}
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F172B] hover:bg-[#193B53] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+      >
+        <Plus className="w-4 h-4" />
+        <span>Add to Quote Basket</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => onRequestQuote(product)}
+        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C87943] hover:bg-[#AA5927] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+      >
+        <span>Request Quote for This Product</span>
+        <ArrowRight className="w-4 h-4" />
+      </button>
+    </div>
   );
 };
 

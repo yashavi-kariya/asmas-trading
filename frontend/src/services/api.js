@@ -139,8 +139,18 @@ export async function getProducts(params) {
 
 export async function submitInquiry(payload) {
   const companyLine = payload.company?.trim() ? `Company: ${payload.company.trim()}\n` : '';
+  const items = Array.isArray(payload.items) && payload.items.length > 0
+    ? payload.items.map((item) => ({
+        productId: item.productId || item.id || item.slug || '',
+        productName: item.productName || item.name || item.title || 'Industrial Item',
+        sku: item.sku || '',
+        quantity: Math.max(1, parseInt(item.quantity, 10) || 1),
+        notes: item.notes?.trim() || '',
+      }))
+    : undefined;
+
   const body = {
-    type: payload.productId ? 'product' : 'random',
+    type: items || payload.productId ? 'product' : 'random',
     productId: payload.productId || undefined,
     productName:
       payload.productName ||
@@ -152,7 +162,8 @@ export async function submitInquiry(payload) {
     phone: payload.phone?.trim() || 'Not provided',
     country: payload.country?.trim() || 'Oman',
     quantity: payload.quantity?.trim() || undefined,
-    subject: payload.subject?.trim() || 'General Inquiry',
+    items,
+    subject: payload.subject?.trim() || (items ? `Multi-Item RFQ (${items.length} Products)` : 'General Inquiry'),
     message: `${companyLine}${(payload.message ?? '').trim()}`,
   };
 

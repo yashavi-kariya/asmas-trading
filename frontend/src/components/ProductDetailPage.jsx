@@ -1,16 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
+  Check,
   CheckCircle2,
   ChevronRight,
+  ClipboardList,
   FileText,
   Mail,
   MessageCircle,
   Phone,
+  Plus,
   Send,
   ShieldCheck,
   Tag,
 } from 'lucide-react';
+import { useQuoteCart } from '../context/QuoteCartContext.jsx';
 import { submitInquiry } from '../services/api.js';
 import { SafeImage } from './SafeImage.jsx';
 
@@ -42,6 +46,7 @@ export const ProductDetailPage = ({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const [receipt, setReceipt] = useState(null);
+  const { addItem, getItemQuantity, openDrawer } = useQuoteCart();
 
   useEffect(() => {
     setError(null);
@@ -222,6 +227,27 @@ export const ProductDetailPage = ({
 
               {/* Action Buttons */}
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    addItem(product, Math.max(1, parseInt(quantity, 10) || 1));
+                    openDrawer();
+                  }}
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#C87943] to-[#D6783D] hover:from-[#B25C27] hover:to-[#C87943] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_10px_24px_rgba(196,106,50,0.28)] transition-all cursor-pointer"
+                >
+                  {getItemQuantity(product.id) > 0 ? (
+                    <>
+                      <Check className="w-4 h-4" />
+                      <span>Added to Quote ({getItemQuantity(product.id)})</span>
+                    </>
+                  ) : (
+                    <>
+                      <Plus className="w-4 h-4" />
+                      <span>Add to Quote Basket</span>
+                    </>
+                  )}
+                </button>
+
                 <button
                   type="button"
                   onClick={() => onOpenInquiryModal(product)}

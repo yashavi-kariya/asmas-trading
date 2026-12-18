@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ChevronLeft, ChevronRight, Search, Star, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Plus, Search, Star, X } from 'lucide-react';
+import { useQuoteCart } from '../context/QuoteCartContext.jsx';
 import { SafeImage } from './SafeImage.jsx';
 
 function useVisibleCardsCount() {
@@ -35,6 +36,7 @@ export const BestSellingSection = ({
   onViewProduct,
 }) => {
   const visibleCount = useVisibleCardsCount();
+  const { addItem, getItemQuantity } = useQuoteCart();
   const [startIndex, setStartIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [selectedCardId, setSelectedCardId] = useState(null);
@@ -385,25 +387,52 @@ export const BestSellingSection = ({
                       </div>
 
                       {/* Action CTA */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedCardId(product.id);
-                          onViewProduct(product);
-                        }}
-                        className={`mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-full text-sm font-semibold transition-colors duration-200 cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0F172B] ${
-                          isCardActive
-                            ? 'bg-[#C87943] hover:bg-[#AA5927] text-white shadow-[0_6px_18px_rgba(196,106,50,0.3)]'
-                            : 'bg-[#0F172B] hover:bg-[#C87943] text-white'
-                        }`}
-                      >
-                        <span>View Details</span>
-                        <ArrowRight
-                          className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1"
-                          aria-hidden="true"
-                        />
-                      </button>
+                      <div className="mt-5 flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedCardId(product.id);
+                            onViewProduct(product);
+                          }}
+                          className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0F172B] ${
+                            isCardActive
+                              ? 'bg-[#C87943] hover:bg-[#AA5927] text-white shadow-[0_6px_18px_rgba(196,106,50,0.3)]'
+                              : 'bg-[#0F172B] hover:bg-[#C87943] text-white'
+                          }`}
+                        >
+                          <span>View Details</span>
+                          <ArrowRight
+                            className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            addItem(product, 1);
+                          }}
+                          title="Add to Quote Basket"
+                          className={`inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-full text-xs font-bold border transition-colors cursor-pointer shrink-0 ${
+                            getItemQuantity(product.id) > 0
+                              ? 'bg-[#FDF5E8] border-[#C87943] text-[#AA5927]'
+                              : 'bg-[#F8F4ED] border-[#0F172B]/15 text-[#0F172B] hover:border-[#C87943] hover:text-[#C87943]'
+                          }`}
+                        >
+                          {getItemQuantity(product.id) > 0 ? (
+                            <>
+                              <Check className="w-3.5 h-3.5" />
+                              <span>{getItemQuantity(product.id)}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="w-3.5 h-3.5" />
+                              <span>Quote</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </div>
                   </motion.article>
                   );

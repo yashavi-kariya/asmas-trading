@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS `inquiries` (
   `phone` VARCHAR(100) NOT NULL,
   `country` VARCHAR(100) DEFAULT 'Oman',
   `quantity` VARCHAR(100) DEFAULT NULL,
+  `items_json` LONGTEXT DEFAULT NULL,
   `subject` VARCHAR(255) DEFAULT NULL,
   `message` TEXT NOT NULL,
   `status` ENUM('new', 'contacted', 'closed') DEFAULT 'new',
