@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { ASSET_IMAGES } from '../data/catalog.js';
+import logisticsWarehouseImg from '../assets/images/logistics-warehouse.jpg';
+import logisticsTruckFrontImg from '../assets/images/logistics-truck-front.jpg';
+import logisticsPortShipImg from '../assets/images/logistics-port-ship.jpg';
+import logisticsPortAerialImg from '../assets/images/logistics-port-aerial.jpg';
+import logisticsTruckHighwayImg from '../assets/images/logistics-truck-highway.jpg';
 import { SafeImage } from './SafeImage.jsx';
 
 const SERVICE_ITEMS = [
@@ -86,16 +90,16 @@ export const LogisticsSection = ({ onViewAllServices, onLearnMore }) => {
             {/* Top Row: Wide Warehouse/Freight + Truck */}
             <div className="col-span-4 h-36 sm:h-40 rounded-xl overflow-hidden border border-white/15 shadow-lg group">
               <SafeImage
-                src={ASSET_IMAGES.logisticsFreight}
-                alt="Global hydrocarbon freight and intermodal container transport"
+                src={logisticsWarehouseImg}
+                alt="Central warehouse and inventory fulfillment facility"
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-106"
               />
             </div>
             <div className="col-span-2 h-36 sm:h-40 rounded-xl overflow-hidden border border-white/15 shadow-lg group">
               <SafeImage
-                src={ASSET_IMAGES.airSampling}
-                alt="Precision sampling equipment ready for dispatch"
+                src={logisticsTruckFrontImg}
+                alt="Heavy commercial freight truck transport"
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-106"
               />
@@ -104,26 +108,26 @@ export const LogisticsSection = ({ onViewAllServices, onLearnMore }) => {
             {/* Bottom Row: 3 Port / Container / Freight Cards */}
             <div className="col-span-2 h-28 sm:h-32 rounded-xl overflow-hidden border border-white/15 shadow-lg group">
               <SafeImage
-                src={ASSET_IMAGES.heroShip}
+                src={logisticsPortShipImg}
                 alt="Commercial container ship at port terminal"
                 loading="lazy"
-                className="w-full h-full object-cover object-left transition-transform duration-500 group-hover:scale-106"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-106"
               />
             </div>
             <div className="col-span-2 h-28 sm:h-32 rounded-xl overflow-hidden border border-white/15 shadow-lg group">
               <SafeImage
-                src={ASSET_IMAGES.heroShip}
+                src={logisticsPortAerialImg}
                 alt="GCC maritime port cranes and container yard"
                 loading="lazy"
-                className="w-full h-full object-cover object-right transition-transform duration-500 group-hover:scale-106"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-106"
               />
             </div>
             <div className="col-span-2 h-28 sm:h-32 rounded-xl overflow-hidden border border-white/15 shadow-lg group">
               <SafeImage
-                src={ASSET_IMAGES.logisticsFreight}
+                src={logisticsTruckHighwayImg}
                 alt="Cross-border GCC road freight corridor"
                 loading="lazy"
-                className="w-full h-full object-cover object-right transition-transform duration-500 group-hover:scale-106"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-106"
               />
             </div>
           </motion.div>
